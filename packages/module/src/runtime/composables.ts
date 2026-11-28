@@ -54,7 +54,7 @@ export function useApplePwaIcon(image: AppleImageType): UsePwaIcon {
 export function useAppleSplashScreenPwaIcon(image: AppleSplashScreenImageType): UsePwaIcon {
   return usePWAIcon('appleSplashScreen', image)
 }
-export function usePWA(): UnwrapNestedRefs<PwaInjection> | undefined {
+export function usePWA(): UnwrapNestedRefs<PwaInjection> {
   return useNuxtApp().$pwa
 }
 
