@@ -59,8 +59,8 @@ catalogs:
     nitro: 3.0.261103-rc
     nuxt: npm:nuxt-nightly@5x
   pwa:
-    '@unplugin-pwa/core': ^0.0.8
-    '@unplugin-pwa/inspector': ^0.0.8
+    '@unplugin-pwa/core': ^0.0.10
+    '@unplugin-pwa/inspector': ^0.0.10
     '@unplugin-pwa/vite': ^0.0.8
     '@vite-pwa/assets-generator': ^2.0.0
     '@vite-pwa/workbox-build': ^8.0.15
@@ -73,17 +73,17 @@ catalogs:
     typescript: ~6.0.3
   utils:
     '@arethetypeswrong/core': ^0.18.5
-    '@nuxt/devtools': ^4.2.0
-    '@nuxt/devtools-kit': ^4.1.0
-    '@nuxt/kit': ^4.6.4
-    '@nuxt/schema': ^4.6.4
+    '@nuxt/devtools': ^4.2.2
+    '@nuxt/devtools-kit': ^4.2.2
+    '@nuxt/kit': ^4.7.0
+    '@nuxt/schema': ^4.7.0
     '@playwright/test': 1.65.1
     '@rolldown/pluginutils': ^1.1.1
     '@vitejs/devtools': ^0.7.6
     defu: ^6.1.7
     https-localhost: 4.7.2
     magicast: ^0.5.5
-    nuxt: ^4.6.4
+    nuxt: ^4.7.0
     playwright-core: 1.65.1
     publint: ^0.3.25
     rolldown: 1.2.19
@@ -107,8 +107,8 @@ minimumReleaseAgeExclude:
   - '@vite-pwa/workbox-build'
   - '@vite-pwa/workbox-swkit'
   - '@vite-pwa/workbox-window'
-  - '@nuxt/kit@4.6.4'
-  - '@nuxt/schema@4.6.4'
+  - '@nuxt/kit@4.7.0'
+  - '@nuxt/schema@4.7.0'
   - vue-sfc-transformer@0.3.5
 
 supportedArchitectures:
