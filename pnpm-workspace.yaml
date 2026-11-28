@@ -61,7 +61,7 @@ catalogs:
   pwa:
     '@unplugin-pwa/core': ^0.0.10
     '@unplugin-pwa/inspector': ^0.0.10
-    '@unplugin-pwa/vite': ^0.0.8
+    '@unplugin-pwa/vite': ^0.0.10
     '@vite-pwa/assets-generator': ^2.0.0
     '@vite-pwa/workbox-build': ^8.0.15
     '@vite-pwa/workbox-swkit': ^8.0.15
