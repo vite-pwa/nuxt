@@ -3,7 +3,7 @@
   "type": "module",
   "version": "2.0.4",
   "private": true,
-  "packageManager": "pnpm@12.18.0",
+  "packageManager": "pnpm@12.23.0",
   "description": "Nuxt PWA Ecosystem",
   "author": "antfu <anthonyfu117@hotmail.com>",
   "license": "MIT",
