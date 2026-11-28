@@ -42,7 +42,7 @@ allowBuilds:
 
 catalogs:
   build:
-    '@nuxt/module-builder': ^1.0.4
+    '@nuxt/module-builder': 2.0.0-alpha.1
     tsdown: ^0.23.7
   eslint:
     '@antfu/eslint-config': ^10.0.0
@@ -59,9 +59,9 @@ catalogs:
     nitro: 3.0.261103-rc
     nuxt: npm:nuxt-nightly@5x
   pwa:
-    '@unplugin-pwa/core': ^0.0.8
-    '@unplugin-pwa/inspector': ^0.0.8
-    '@unplugin-pwa/vite': ^0.0.8
+    '@unplugin-pwa/core': ^0.0.10
+    '@unplugin-pwa/inspector': ^0.0.10
+    '@unplugin-pwa/vite': ^0.0.10
     '@vite-pwa/assets-generator': ^2.0.0
     '@vite-pwa/workbox-build': ^8.0.15
     '@vite-pwa/workbox-swkit': ^8.0.15
@@ -73,39 +73,43 @@ catalogs:
     typescript: ~6.0.3
   utils:
     '@arethetypeswrong/core': ^0.18.5
-    '@nuxt/devtools': ^4.2.0
-    '@nuxt/kit': ^4.6.4
-    '@nuxt/schema': ^4.6.4
+    '@nuxt/devtools': ^4.2.2
+    '@nuxt/devtools-kit': ^4.2.2
+    '@nuxt/kit': ^4.7.0
+    '@nuxt/schema': ^4.7.0
     '@playwright/test': 1.65.1
     '@rolldown/pluginutils': ^1.1.1
     '@vitejs/devtools': ^0.7.6
     defu: ^6.1.7
     https-localhost: 4.7.2
     magicast: ^0.5.5
-    nuxt: ^4.6.4
+    nuxt: ^4.7.0
     playwright-core: 1.65.1
     publint: ^0.3.25
-    rolldown: 1.2.19
+    rolldown: ~1.3.2
     serve: ^14.2.8
     taze: 21.1.0
     verkit: ^0.5.0
-    vite: ^8.3.8
+    vite: ^8.4.0
     vitest: ^5.1.0
     vite-plugin-inspect: ^12.1.0
+    vue-router: ^5.5.1
     vue-tsc: ^3.3.14
     why-is-node-running: 3.2.3
 
 minimumReleaseAgeExclude:
   - uppt
   - vite
+  - '@nuxt/module-builder'
   - '@unplugin-pwa/core'
   - '@unplugin-pwa/inspector'
   - '@unplugin-pwa/vite'
   - '@vite-pwa/workbox-build'
   - '@vite-pwa/workbox-swkit'
   - '@vite-pwa/workbox-window'
-  - '@nuxt/kit@4.6.4'
-  - '@nuxt/schema@4.6.4'
+  - '@nuxt/kit@4.7.0'
+  - '@nuxt/schema@4.7.0'
+  - vue-sfc-transformer@0.3.5
 
 supportedArchitectures:
   os:
