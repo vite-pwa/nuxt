@@ -1,6 +1,7 @@
+import type { CheckOptions } from 'taze'
 import { defineConfig } from 'taze'
 
-export default defineConfig({
+const config: Partial<CheckOptions> = defineConfig({
   recursive: true,
   write: true,
   includeLocked: true,
@@ -27,3 +28,5 @@ export default defineConfig({
     packageManager: false,
   },
 })
+
+export default config
