@@ -30,7 +30,7 @@ overrides:
   '@types/node': 'catalog:types'
   chokidar: ^5.0.0
   rolldown: 'catalog:utils'
-  sharp: ^0.35.5
+  sharp: ^0.35.6
   semver: ^7.8.6
   why-is-node-running: 'catalog:utils'
 
@@ -46,7 +46,7 @@ catalogs:
     tsdown: ^0.23.7
   eslint:
     '@antfu/eslint-config': ^10.0.0
-    eslint: ^10.15.0
+    eslint: ^10.16.0
     eslint-plugin-antfu: ^3.3.1
   nuxt3:
     '@nuxt/devtools': npm:@nuxt/devtools@3.4.4
@@ -55,7 +55,7 @@ catalogs:
     vite: npm:vite@7.3.6
   nuxt5:
     # https://nuxt.com/modules/devtools#nuxt-5
-    '@nuxt/devtools-onboard': ^4.2.0
+    '@nuxt/devtools-onboard': ^4.2.2
     nitro: 3.0.261103-rc
     nuxt: npm:nuxt-nightly@5x
   pwa:
@@ -68,7 +68,7 @@ catalogs:
     '@vite-pwa/workbox-window': ^8.0.15
   types:
     '@types/debug': ^4.1.13
-    '@types/node': 24.19.2
+    '@types/node': 24.19.4
   typescript:
     typescript: ~6.0.3
   utils:
@@ -86,14 +86,14 @@ catalogs:
     nuxt: ^4.7.0
     playwright-core: 1.65.1
     publint: ^0.3.25
-    rolldown: ~1.3.3
+    rolldown: ~1.3.4
     serve: ^14.2.8
     taze: 21.1.0
     verkit: ^0.5.0
-    vite: ^8.4.0
-    vitest: ^5.1.1
+    vite: ^8.4.1
+    vitest: ^5.1.2
     vite-plugin-inspect: ^12.1.0
-    vue-router: ^5.5.1
+    vue-router: ^5.6.0
     vue-tsc: ^3.3.14
     why-is-node-running: 3.2.3
 
