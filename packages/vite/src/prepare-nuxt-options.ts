@@ -152,6 +152,7 @@ export async function prepareNuxtOptions<
     }
   }
 */
+  // @ts-expect-error TS2321: Excessive stack depth comparing types Plugin<any> and Plugin<any>
   addVitePlugin([
     MainPlugin(ctx),
     VirtualModulesPlugin(ctx),
