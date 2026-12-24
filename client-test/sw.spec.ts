@@ -147,6 +147,40 @@ test('The head respects the install prompt opt-out before and after hydration', 
   })).toEqual({ prevented: false, early: false })
 })
 
+test('The install prompt works when localStorage is blocked', async ({ page }) => {
+  const errors: string[] = []
+  page.on('pageerror', error => errors.push(error.message))
+  await page.addInitScript(() => {
+    Object.defineProperty(window, 'localStorage', {
+      get() {
+        throw new DOMException('Access is denied for this document.', 'SecurityError')
+      },
+    })
+  })
+  let releaseScripts!: () => void
+  const scriptsReady = new Promise<void>(resolve => releaseScripts = resolve)
+  await page.route(/\/_nuxt\/.*\.(?:js|ts)(?:\?.*)?$/, async (route) => {
+    await scriptsReady
+    await route.continue()
+  })
+  await page.goto('/', { waitUntil: 'commit' })
+  await page.waitForSelector('script[data-hid="vite-pwa-install-prompt"]', { state: 'attached' })
+  expect(await page.evaluate(() => {
+    const event = new Event('beforeinstallprompt', { cancelable: true })
+    window.dispatchEvent(event)
+    return event.defaultPrevented
+  })).toBe(true)
+  releaseScripts()
+  await page.waitForLoadState('load')
+  await expect.poll(() => page.evaluate(() => (document.querySelector('#__nuxt') as any)?.__vue_app__?.config.globalProperties.$pwa?.showInstallPrompt)).toBe(true)
+  expect(await page.evaluate(() => {
+    const { $pwa } = (document.querySelector('#__nuxt') as any).__vue_app__.config.globalProperties
+    $pwa.cancelInstall()
+    return $pwa.showInstallPrompt
+  })).toBe(false)
+  expect(errors).toEqual([])
+})
+
 test('Disabled registration still provides inert PWA state', async ({ page, request }) => {
   test.skip(!process.env.TEST_DISABLED, 'requires registration disabled in the playground')
   const html = await (await request.get('/')).text()

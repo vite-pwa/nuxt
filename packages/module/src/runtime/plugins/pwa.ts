@@ -13,6 +13,25 @@ import {
 import { useRegisterSW } from 'virtual:pwa-register/vue'
 import { computed, defineNuxtPlugin, nextTick, reactive, shallowRef } from '#imports'
 
+// accessing `localStorage` throws when the browser blocks site data
+function isInstallPromptHidden(key: string) {
+  try {
+    return localStorage.getItem(key) === 'true'
+  }
+  catch {
+    return false
+  }
+}
+
+function hideInstallPrompt(key: string) {
+  try {
+    localStorage.setItem(key, 'true')
+  }
+  catch {
+    // the opt-out cannot be persisted
+  }
+}
+
 const plugin: Plugin<{ pwa: UnwrapNestedRefs<PwaInjection> }> = defineNuxtPlugin({
   name: 'vite-pwa:nuxt:client:plugin',
   enforce: 'post',
@@ -67,7 +86,7 @@ const plugin: Plugin<{ pwa: UnwrapNestedRefs<PwaInjection> }> = defineNuxtPlugin
     let install: () => Promise<UserChoice | undefined> = async () => undefined
     let cancelInstall: () => void = () => {}
     const installPromptKey = installPrompt
-    if (installPromptKey && localStorage.getItem(installPromptKey) !== 'true') {
+    if (installPromptKey && !isInstallPromptHidden(installPromptKey)) {
       let deferredPrompt = earlyPrompt?.event
       showInstallPrompt.value = !!deferredPrompt
 
@@ -85,7 +104,7 @@ const plugin: Plugin<{ pwa: UnwrapNestedRefs<PwaInjection> }> = defineNuxtPlugin
         deferredPrompt = undefined
         showInstallPrompt.value = false
         window.removeEventListener('beforeinstallprompt', beforeInstallPrompt)
-        localStorage.setItem(installPromptKey, 'true')
+        hideInstallPrompt(installPromptKey)
       }
       install = async () => {
         if (!showInstallPrompt.value || !deferredPrompt) {
