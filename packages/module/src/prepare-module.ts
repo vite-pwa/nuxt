@@ -97,7 +97,7 @@ export async function prepareModule<
     nuxt.options.app.head.script.push({
       key: 'vite-pwa-install-prompt',
       tagPriority: 'critical',
-      innerHTML: `if(localStorage.getItem(${storageKey})!=="true"){const s=window.__vitePwaInstallPrompt={};s.beforeInstallPrompt=e=>{e.preventDefault();s.event=e};s.appInstalled=()=>{s.event=undefined};window.addEventListener("beforeinstallprompt",s.beforeInstallPrompt);window.addEventListener("appinstalled",s.appInstalled)}`,
+      innerHTML: `{let h;try{h=localStorage.getItem(${storageKey})}catch{}if(h!=="true"){const s=window.__vitePwaInstallPrompt={};s.beforeInstallPrompt=e=>{e.preventDefault();s.event=e};s.appInstalled=()=>{s.event=undefined};window.addEventListener("beforeinstallprompt",s.beforeInstallPrompt);window.addEventListener("appinstalled",s.appInstalled)}}`,
     })
   }
 
