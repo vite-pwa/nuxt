@@ -43,7 +43,7 @@ allowBuilds:
 catalogs:
   build:
     '@nuxt/module-builder': 2.0.0-alpha.2
-    tsdown: ^0.23.10
+    tsdown: ^0.23.11
   eslint:
     '@antfu/eslint-config': ^10.0.0
     eslint: ^10.17.0
@@ -77,24 +77,24 @@ catalogs:
     '@nuxt/devtools-kit': ^4.3.0
     '@nuxt/kit': ^4.7.1
     '@nuxt/schema': ^4.7.1
-    '@playwright/test': 1.66.0
+    '@playwright/test': 1.66.1
     '@rolldown/pluginutils': ^1.1.2
     '@vitejs/devtools': ^0.7.6
     defu: ^6.1.7
     https-localhost: 4.7.2
     magicast: ^0.5.5
     nuxt: ^4.7.1
-    playwright-core: 1.66.0
+    playwright-core: 1.66.1
     publint: ^0.3.25
-    rolldown: ~1.5.0
+    rolldown: ~1.5.1
     serve: ^14.2.8
     taze: 21.1.0
     verkit: ^0.5.0
-    vite: ^8.4.5
+    vite: ^8.4.6
     vitest: ^5.1.2
     vite-plugin-inspect: ^12.1.0
-    vue-router: ^5.7.1
-    vue-tsc: ^3.4.1
+    vue-router: ^5.7.6
+    vue-tsc: ^3.4.4
     why-is-node-running: 3.2.3
 
 minimumReleaseAgeExclude:
